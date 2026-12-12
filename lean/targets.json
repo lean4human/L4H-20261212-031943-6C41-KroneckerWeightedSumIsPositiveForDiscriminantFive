@@ -24,6 +24,30 @@
           "value": "这一猜想研究模五二次特征加权后，逐项符号可变的和式能否从给定截点起一直严格为正。"
         }
       },
+      "review": {
+        "boundary_cases": "Eleven is included. All positive indices up to the floor contribute and multiples of five have zero weight. The sums through ten and eleven are zero and one, respectively.",
+        "correspondence": {
+          "conclusion": "The claim compares the integer total with zero and requires it to be strictly greater at every admissible cutoff.",
+          "correspondence": "The natural floor reproduces the real cutoff for integer indices. Reciprocity and the Kronecker rule at two justify the residue table, and the prime factor count bound justifies natural number subtraction.",
+          "definitions": "The source defines a finite signed Kronecker-weighted sum. The Lean terms use the multiplicity count and the character modulo five on positive integers.",
+          "hypotheses": "The cutoff is real and at least eleven. The discriminant is fixed at five and satisfies the congruence condition for the source definition.",
+          "reviewer": "site-review-AsiC_Ql8PMhK-2bMS_vooNMmHMiopYzRmMH87BS8C2U",
+          "scope": "The registration covers the separately stated discriminant five clause of Sun’s Conjecture One dot Three on page nine.",
+          "source_statement": "The introduction on page nine explicitly gives the positivity clause for discriminant five for every cutoff starting at eleven."
+        },
+        "dependencies": "The frozen target imports Mathlib for the prime factor count, real floor, finite interval, integer exponentiation, and finite sum. It defines the discriminant five character by its residue values within the target.",
+        "domains": "The cutoff ranges over real numbers, the summation indices are positive natural numbers, and the terms and their total are integers.",
+        "evidence": {
+          "audit_sha256": "75a4e1b6ee2a745bc31b6f98f4aa047e3918821b79e63b5f0faa5945f6739cac",
+          "owner_pull_request": 1,
+          "proposal_sha256": "d1b3d8d3870342fd23588ab3192e877dbcb412e5408aed99b84a01e17264acfa"
+        },
+        "nonvacuity": "Eleven satisfies the premise and the interval has eleven terms. The admissible real cutoffs form an unbounded range.",
+        "preparer": "site-publication-4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
+        "reviewer": "site-review-AsiC_Ql8PMhK-2bMS_vooNMmHMiopYzRmMH87BS8C2U",
+        "source_sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28",
+        "target_digest": "dcd254219faee5bdd5bb9bc1c3a068ce603349c407abb9cf17e0599f1a1cccc0"
+      },
       "source": {
         "authors": [
           "Zhi-Wei Sun"
@@ -34,7 +58,7 @@
         "revision": "4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
         "sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "dcd254219faee5bdd5bb9bc1c3a068ce603349c407abb9cf17e0599f1a1cccc0"
     }
   }
