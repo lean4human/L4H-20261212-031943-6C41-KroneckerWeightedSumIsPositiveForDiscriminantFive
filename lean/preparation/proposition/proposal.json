@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For a positive integer $n$, let $\\Omega(n)$ count the prime factors of $n$ with multiplicity",
+      "id": "prime-factor-multiplicity",
+      "lean_fragment": "ArithmeticFunction.cardFactors n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For positive $n$, the Kronecker symbol in the sum is given by\n$$\n\\left(\\frac{5}{n}\\right)=\\begin{cases}\n0&\\text{if }n\\equiv0\\pmod{5},\\\\\n1&\\text{if }n\\equiv1\\text{ or }4\\pmod{5},\\\\\n-1&\\text{if }n\\equiv2\\text{ or }3\\pmod{5}.\n\\end{cases}\n$$",
+      "id": "kronecker-character",
+      "lean_fragment": "let chiFive : ℕ → ℤ := fun n =>\n    match n % 5 with\n    | 0 => 0\n    | 1 => 1\n    | 4 => 1\n    | _ => -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum runs over positive integers up to $\\lfloor x\\rfloor$, and $\\Omega(1)=0$.",
+      "id": "positive-integer-summation-range",
+      "lean_fragment": "Finset.Icc 1 (Nat.floor x)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nS_5(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{5}{n}\\right).\n$$",
+      "id": "weighted-signed-summand",
+      "lean_fragment": "∑ n ∈ Finset.Icc 1 (Nat.floor x),\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chiFive n",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does $S_5(x)>0$ hold for every real $x\\ge 11$?",
+      "id": "strict-positivity-for-all-admissible-cutoffs",
+      "lean_fragment": "∀ x : ℝ, 11 ≤ x →\n    0 < (∑ n ∈ Finset.Icc 1 (Nat.floor x),\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chiFive n)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement records the discriminant five assertion by counting prime factors with multiplicity, representing the character by residues, and summing over the positive integers up to the real cutoff.",
+      "credit": "Zhi-Wei Sun proposed the discriminant five assertion in the introduction of On a Pair of Zeta Functions. He introduces the conjecture as based on computation in the thirteenth arXiv version dated October twentieth, two thousand sixteen.",
+      "motivation": "Sun asks whether the cancellation in a signed sum weighted by the quadratic character modulo five yields a strictly positive total at every real cutoff starting at eleven.",
+      "statement": "For a positive integer $n$, let $\\Omega(n)$ count the prime factors of $n$ with multiplicity, and let $\\left(\\frac{5}{n}\\right)$ denote the Kronecker symbol. For a real cutoff $x$, set\n$$\nS_5(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{5}{n}\\right).\n$$\nDoes $S_5(x)>0$ hold for every real $x\\ge 11$?",
+      "title": "Sun’s conjecture on strict positivity of the Kronecker-weighted sum for discriminant five"
+    },
+    "zh": {
+      "contribution": "Lean 陈述以模五余数表示克罗内克权重，按重数计算素因子个数，并对不超过实数截点的所有正整数求和。",
+      "credit": "孙智伟在《一对泽塔函数》导言第九页的猜想一点三中提出判别式五这一分项。作者于二〇一六年十月二十日发布的第十三版预印本说明该猜想源于计算。",
+      "motivation": "孙智伟考察模五二次特征加权的符号和，询问从十一开始，在每个实数截点处的总和是否都严格为正。",
+      "statement": "对正整数 $n$，记 $\\Omega(n)$ 为 $n$ 的素因子总数，按重数计，并记 $\\left(\\frac{5}{n}\\right)$ 为克罗内克符号。对实数截点 $x$，定义\n$$\nS_5(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{5}{n}\\right).\n$$\n是否对每个实数 $x\\ge 11$ 都有 $S_5(x)>0$？",
+      "title": "孙智伟关于判别式五的克罗内克符号加权和严格正性的猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-031943-6C41-KroneckerWeightedSumIsPositiveForDiscriminantFive",
+  "review_scope": {
+    "boundary_cases": "Eleven is included. All positive indices up to the floor contribute and multiples of five have zero weight. The sums through ten and eleven are zero and one, respectively.",
+    "correspondence": {
+      "conclusion": "The claim compares the integer total with zero and requires it to be strictly greater at every admissible cutoff.",
+      "correspondence": "The natural floor reproduces the real cutoff for integer indices. Reciprocity and the Kronecker rule at two justify the residue table, and the prime factor count bound justifies natural number subtraction.",
+      "definitions": "The source defines a finite signed Kronecker-weighted sum. The Lean terms use the multiplicity count and the character modulo five on positive integers.",
+      "hypotheses": "The cutoff is real and at least eleven. The discriminant is fixed at five and satisfies the congruence condition for the source definition.",
+      "reviewer": "site-review-AsiC_Ql8PMhK-2bMS_vooNMmHMiopYzRmMH87BS8C2U",
+      "scope": "The registration covers the separately stated discriminant five clause of Sun’s Conjecture One dot Three on page nine.",
+      "source_statement": "The introduction on page nine explicitly gives the positivity clause for discriminant five for every cutoff starting at eleven."
+    },
+    "dependencies": "The frozen target imports Mathlib for the prime factor count, real floor, finite interval, integer exponentiation, and finite sum. It defines the discriminant five character by its residue values within the target.",
+    "domains": "The cutoff ranges over real numbers, the summation indices are positive natural numbers, and the terms and their total are integers.",
+    "nonvacuity": "Eleven satisfies the premise and the interval has eleven terms. The admissible real cutoffs form an unbounded range.",
+    "preparer": "site-publication-4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
+    "reviewer": "site-review-AsiC_Ql8PMhK-2bMS_vooNMmHMiopYzRmMH87BS8C2U",
+    "source_sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28",
+    "target_digest": "dcd254219faee5bdd5bb9bc1c3a068ce603349c407abb9cf17e0599f1a1cccc0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Zhi-Wei Sun"
+    ],
+    "locator": "Section One, Conjecture One dot Three, page nine of the author’s thirteenth version, the clause for discriminant five.",
+    "path": "README.md",
+    "prior_credit": "Zhi-Wei Sun proposed this inequality and introduced the conjecture as based on computation. The passage gives no upper cutoff for the computations for discriminant five.",
+    "revision": "4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
+    "sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28"
+  },
+  "source_digest": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28",
+  "sources": {
+    "README.md": {
+      "sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  let chiFive : ℕ → ℤ := fun n =>\n    match n % 5 with\n    | 0 => 0\n    | 1 => 1\n    | 4 => 1\n    | _ => -1\n  ∀ x : ℝ, 11 ≤ x →\n    0 < (∑ n ∈ Finset.Icc 1 (Nat.floor x),\n      (-1 : ℤ) ^ (n - ArithmeticFunction.cardFactors n) * chiFive n)\n",
+    "state": "preparing",
+    "target_digest": "dcd254219faee5bdd5bb9bc1c3a068ce603349c407abb9cf17e0599f1a1cccc0"
+  },
+  "target_id": "proposition"
+}
