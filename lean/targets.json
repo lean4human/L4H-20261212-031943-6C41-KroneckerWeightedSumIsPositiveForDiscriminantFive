@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-031943-6C41-KroneckerWeightedSumIsPositiveForDiscriminantFive",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a positive integer $n$, let $\\Omega(n)$ count the prime factors of $n$ with multiplicity, and let $\\left(\\frac{5}{n}\\right)$ denote the Kronecker symbol. For a real cutoff $x$, set\n$$\nS_5(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{5}{n}\\right).\n$$\nDoes $S_5(x)>0$ hold for every real $x\\ge 11$?",
+          "title": "Sun’s conjecture on strict positivity of the Kronecker-weighted sum for discriminant five",
+          "value": "The conjecture asks for a uniform positive sign beyond an explicit cutoff in a sum that combines prime-factor parity with the quadratic character modulo five."
+        },
+        "zh": {
+          "statement": "对正整数 $n$，记 $\\Omega(n)$ 为 $n$ 的素因子总数，按重数计，并记 $\\left(\\frac{5}{n}\\right)$ 为克罗内克符号。对实数截点 $x$，定义\n$$\nS_5(x)=\\sum_{1\\le n\\le x}(-1)^{n-\\Omega(n)}\\left(\\frac{5}{n}\\right).\n$$\n是否对每个实数 $x\\ge 11$ 都有 $S_5(x)>0$？",
+          "title": "孙智伟关于判别式五的克罗内克符号加权和严格正性的猜想",
+          "value": "这一猜想研究模五二次特征加权后，逐项符号可变的和式能否从给定截点起一直严格为正。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Zhi-Wei Sun"
+        ],
+        "locator": "Section One, Conjecture One dot Three, page nine of the author’s thirteenth version, the clause for discriminant five.",
+        "path": "README.md",
+        "prior_credit": "Zhi-Wei Sun proposed this inequality and introduced the conjecture as based on computation. The passage gives no upper cutoff for the computations for discriminant five.",
+        "revision": "4d5e2bceb90831b73de9dff1da2ee54ef0b9ee71",
+        "sha256": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28"
+      },
+      "state": "preparing",
+      "target_digest": "dcd254219faee5bdd5bb9bc1c3a068ce603349c407abb9cf17e0599f1a1cccc0"
+    }
+  }
 }
