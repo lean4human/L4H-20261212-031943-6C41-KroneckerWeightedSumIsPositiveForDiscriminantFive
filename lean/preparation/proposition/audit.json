@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "One has an empty prime factorization, so its count is zero. For a prime power the count is the exponent.",
+      "clause": "prime-factor-multiplicity",
+      "conclusion": "The count in the Lean exponent is the same total prime factor count used in the paper.",
+      "definitions": "The Mathlib prime factor count includes multiplicities. A product of a prime with itself contributes twice to the count.",
+      "dependencies": "The target uses the Mathlib arithmetic function for the multiplicity count and evaluates it on natural number indices.",
+      "hypotheses": "Positive summation indices have a prime factorization and exclude zero, which lies outside the source definition.",
+      "nonvacuity": "The admissible interval at the first cutoff contains one and four. Their counts are zero and two, respectively.",
+      "quantifiers": "The prime factor count is defined for each positive integer used as a summation index.",
+      "scope_and_credit": "Sun defines the multiplicity count on the first page and uses it in the weighted sum on page nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At denominators one, two, and five the weights are positive one, negative one, and zero, respectively.",
+      "clause": "kronecker-character",
+      "conclusion": "The Lean residue cases give the Kronecker weight of each term in the original discriminant five sum.",
+      "definitions": "The quadratic character modulo five is zero on multiples of five, positive one on residues one and four, and negative one on residues two and three.",
+      "dependencies": "Quadratic reciprocity identifies the symbols at odd prime denominators. The Kronecker rule at denominator two gives negative one, which agrees with the character at two. Multiplicativity extends the agreement to positive denominators.",
+      "hypotheses": "Five is congruent to one modulo four and so lies in the discriminant classes allowed in the original definition.",
+      "nonvacuity": "Every residue class occurs among the first five positive indices and hence occurs already at the first allowed cutoff.",
+      "quantifiers": "The table applies to every positive denominator in the sum with numerator fixed at five.",
+      "scope_and_credit": "Sun specifies the Kronecker symbol with numerator five. The frozen target gives its explicit residue table for this fixed numerator.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At an integer cutoff the upper endpoint contributes. At a noninteger cutoff the integer immediately below it is the upper endpoint.",
+      "clause": "positive-integer-summation-range",
+      "conclusion": "The Lean interval selects exactly the positive integers no larger than the real cutoff.",
+      "definitions": "The natural number floor is the greatest integer at most the cutoff in the real domain under review. The finite interval includes both endpoints.",
+      "dependencies": "Mathlib supplies the natural number floor and the natural number interval with included endpoints.",
+      "hypotheses": "The cutoff is at least eleven, so its natural number floor is also at least eleven and the interval starts at one.",
+      "nonvacuity": "The admissible cutoff eleven gives eleven indices. The cutoff eleven and a half gives the same interval.",
+      "quantifiers": "For every admitted real cutoff, the summation ranges over positive integers bounded above by that cutoff.",
+      "scope_and_credit": "Sun writes the upper bound in the summation on page nine. The frozen assumptions make the positive integer indexing and the count at one explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The term at one has exponent one and value negative one. Each positive multiple of five contributes zero by the character rule.",
+      "clause": "weighted-signed-summand",
+      "conclusion": "The Lean integer sum computes the weighted sum defined by Sun when the discriminant is five.",
+      "definitions": "Each term is the Kronecker weight times negative one raised to the index minus the total prime factor count.",
+      "dependencies": "The Lean expression uses integer powers of negative one, the prime factor count, the local character, and finite summation over the natural interval.",
+      "hypotheses": "A product of the counted primes is at least two raised to the count. This implies that the count is at most the positive index and justifies natural number subtraction.",
+      "nonvacuity": "Summing the integer terms through ten gives zero. The term at eleven is positive one, producing the first admissible value of positive one.",
+      "quantifiers": "The signed, weighted term is taken once for each positive natural index inside the finite interval for the chosen real cutoff.",
+      "scope_and_credit": "The parity exponent and Kronecker weighting come from Sun’s definition on page nine. The residue expansion is the encoding of the fixed weight.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first allowed cutoff is eleven, where the sum is one. At ten the sum is zero and the threshold premise fails.",
+      "clause": "strict-positivity-for-all-admissible-cutoffs",
+      "conclusion": "The Lean comparison places zero strictly below the integer sum, which expresses the positive direction in Sun’s conjecture.",
+      "definitions": "The total compared with zero is the inclusive partial sum with discriminant five and multiplicity-counted prime factors.",
+      "dependencies": "The cutoff and premise use the real order. The summands and their total use integer arithmetic, which preserves comparison with zero.",
+      "hypotheses": "The paper’s threshold includes eleven. The Lean premise compares the real cutoff with eleven by the inclusive order.",
+      "nonvacuity": "Eleven satisfies the premise, as do all larger real cutoffs. The proposition requires the strict inequality over this entire unbounded range.",
+      "quantifiers": "The outer quantifier ranges over every real cutoff. The implication demands the inequality at each cutoff meeting the threshold.",
+      "scope_and_credit": "Sun explicitly states the positive discriminant five assertion on page nine as one independently stated part of his conjecture.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "d1b3d8d3870342fd23588ab3192e877dbcb412e5408aed99b84a01e17264acfa",
+  "repository": "lean4human/L4H-20261212-031943-6C41-KroneckerWeightedSumIsPositiveForDiscriminantFive",
+  "reviewer_operation": "site-review-AsiC_Ql8PMhK-2bMS_vooNMmHMiopYzRmMH87BS8C2U",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The introduction gives the general Kronecker-weighted sum and separately asserts strict positivity for discriminant five at all cutoffs from eleven. The abstract defines the prime factor count with multiplicity. The five clause anchors cover that count, the fixed character, the inclusive summation interval, the full signed summand, and the inclusive real threshold with strict positivity. Together these account for the complete discriminant five assertion credited to Zhi-Wei Sun.",
+  "source_digest": "e6d9d8da236382131eabf66cf32fb8008c8b7103a61507cad9947884fa9e2e28",
+  "target_id": "proposition"
+}
